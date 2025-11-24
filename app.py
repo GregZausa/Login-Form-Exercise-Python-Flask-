@@ -1,10 +1,11 @@
 from flask import Flask, render_template, request, redirect, session
 from db import get_db
 import hashlib
+import os
 
 app = Flask(__name__)
 
-app.secret_key = "secret123"
+app.secret_key = os.getenv("SECRET_KEY")
 
 def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
@@ -42,7 +43,7 @@ def login():
             )
             db.commit()
 
-            return f"Wrong password. Attempts: {new_attempts}/3 {password}"
+            return f"Wrong password. Attempts: {new_attempts}/3"
 
     
     return render_template("login.html")
